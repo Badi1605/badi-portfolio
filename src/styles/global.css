@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@theme {
+	--color-ink: #111827;
+	--color-paper: #f8fafc;
+	--color-blue: #3978e8;
+	--color-slate: #94a3b8;
+	--font-sans: "Inter", "Geist", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	--font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+:root {
+	color-scheme: light;
+	font-family: var(--font-sans);
+	font-synthesis: none;
+	text-rendering: optimizeLegibility;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	--page: #f8fafc;
+	--surface: #ffffff;
+	--surface-muted: #f1f5f9;
+	--text: #111827;
+	--muted: #64748b;
+	--line: #e2e8f0;
+	--accent: #3978e8;
+	--accent-soft: #edf4ff;
+	--dark: #111827;
+	--dark-muted: #a7b4c7;
+	--content: 1160px;
+}
+
+:root[data-theme="dark"] {
+	color-scheme: dark;
+	--page: #111827;
+	--surface: #172233;
+	--surface-muted: #1c293b;
+	--text: #f1f5f9;
+	--muted: #a7b4c7;
+	--line: #2c394c;
+	--accent: #78a5f3;
+	--accent-soft: #1b2a43;
+	--dark: #0d1524;
+	--dark-muted: #a7b4c7;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+body { margin: 0; background: var(--page); color: var(--text); }
+body, button, a { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+::selection { background: #3978e8; color: white; }
+:focus-visible { outline: 3px solid #3978e8; outline-offset: 4px; }
+.container { width: min(var(--content), calc(100% - 48px)); margin-inline: auto; }
+.eyebrow { display: flex; align-items: center; gap: 10px; color: var(--accent); font: 600 12px/1.4 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
+.eyebrow::before { width: 20px; height: 1px; background: currentColor; content: ""; }
+.section-title { margin: 18px 0 0; font-size: clamp(34px, 4.6vw, 54px); line-height: 1.08; letter-spacing: -.055em; font-weight: 620; }
+.section-intro { max-width: 560px; margin: 16px 0 0; color: var(--muted); font-size: 16px; line-height: 1.75; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 19px; border: 1px solid transparent; border-radius: 5px; font-size: 14px; font-weight: 600; transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease; }
+.button:hover { transform: translateY(-2px); }
+.button-primary { background: var(--accent); color: white; }
+.button-primary:hover { background: #2868d5; }
+.button-secondary { border-color: #cbd5e1; background: transparent; color: var(--text); }
+.button-secondary:hover { border-color: #94a3b8; background: white; }
+.arrow { width: 16px; height: 16px; }
+
+@media (max-width: 640px) {
+	.container { width: min(var(--content), calc(100% - 36px)); }
+	html { scroll-padding-top: 78px; }
+}
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
+
+/* Dark theme adjustments for surfaces and copy that use deliberate light-mode values. */
+:root[data-theme="dark"] .site-header { border-color: rgba(44,57,76,.9); background: rgba(17,24,39,.92); }
+:root[data-theme="dark"] .nav-link { color: #a7b4c7; }
+:root[data-theme="dark"] .nav-link:hover { color: #f1f5f9; }
+:root[data-theme="dark"] .nav-contact:hover { border-color: #45546a; }
+:root[data-theme="dark"] .button-secondary { border-color: #435168; color: #e2e8f0; }
+:root[data-theme="dark"] .button-secondary:hover { border-color: #65758c; background: #1c293b; }
+:root[data-theme="dark"] .hero-description { color: #b2bfd0; }
+:root[data-theme="dark"] .hero-kicker,
+:root[data-theme="dark"] .hero-meta { color: #9aa8bb; }
+:root[data-theme="dark"] .hero-bottom { border-color: var(--line); color: #9aa8bb; }
+:root[data-theme="dark"] .hero-bottom a { border-color: #3b4960; }
+:root[data-theme="dark"] .availability { border-color: #28513b; background: #14291f; color: #a4d4b5; }
+:root[data-theme="dark"] .availability-dot { background: #65be85; }
+:root[data-theme="dark"] .availability-dot.is-offline { background: #8492a6; }
+:root[data-theme="dark"] .work-section,
+:root[data-theme="dark"] .about-section { background: #151f2e; }
+:root[data-theme="dark"] .work-card { border-color: var(--line); background: #111827; }
+:root[data-theme="dark"] .work-card:hover { border-color: #455a7b; }
+:root[data-theme="dark"] .work-card p { color: #a7b4c7; }
+:root[data-theme="dark"] .project-label { color: #a7b4c7; }
+:root[data-theme="dark"] .work-card-art { background: #1b2a43; }
+:root[data-theme="dark"] .artifact-grid { background-image: linear-gradient(rgba(120,165,243,.1) 1px, transparent 1px), linear-gradient(90deg, rgba(120,165,243,.1) 1px, transparent 1px); }
+:root[data-theme="dark"] .artifact-window { border-color: #35445b; background: rgba(23,34,51,.96); }
+:root[data-theme="dark"] .artifact-head { border-color: #2c394c; }
+:root[data-theme="dark"] .artifact-head span { background: #65758c; }
+:root[data-theme="dark"] .artifact-lines i { background: #34445d; }
+:root[data-theme="dark"] .artifact-lines i.wide { background: #405d89; }
+:root[data-theme="dark"] .artifact-result { border-color: #35445b; background: #1c293b; }
+:root[data-theme="dark"] .artifact-result b { color: #e2e8f0; }
+:root[data-theme="dark"] .artifact-result small,
+:root[data-theme="dark"] .artifact-tag { color: #a7b4c7; }
+:root[data-theme="dark"] .service-icon { border-color: #33445f; background: #1b2a43; }
+:root[data-theme="dark"] .service-description { color: #a7b4c7; }
+:root[data-theme="dark"] .service-card li { color: #c1ccda; }
+:root[data-theme="dark"] .about-lead { color: #d5deea; }
+:root[data-theme="dark"] .about-main p:not(.about-lead) { color: #a7b4c7; }
+:root[data-theme="dark"] .skills-panel { border-color: var(--line); background: #111827; }
+:root[data-theme="dark"] .skills-panel-head { color: #d5deea; }
+:root[data-theme="dark"] .skills-note { color: #a7b4c7; }
+:root[data-theme="dark"] .skill-group-label { color: #b2bfd0; }
+:root[data-theme="dark"] .skill-list span { border-color: #344258; background: #1c293b; color: #d5deea; }
+:root[data-theme="dark"] .skills-footnote { color: #9aa8bb; }

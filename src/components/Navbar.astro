@@ -1,0 +1,65 @@
+---
+import { navigation, site } from '../data/site';
+import ThemeToggle from './ThemeToggle.astro';
+---
+
+<header class="site-header">
+	<div class="container header-inner">
+		<a class="wordmark" href="#home" aria-label="Badi home">BADI<span class="wordmark-dot">.</span></a>
+		<button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation">
+			<span></span><span></span>
+		</button>
+		<nav class="navigation" id="primary-navigation" aria-label="Main navigation">
+			{navigation.map((item) => <a class="nav-link" href={item.href}>{item.label}</a>)}
+			<ThemeToggle />
+			<a class="nav-contact" href={`mailto:${site.email}`}>Let’s talk <span aria-hidden="true">↗</span></a>
+		</nav>
+	</div>
+</header>
+
+<script>
+	const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+	const nav = document.querySelector<HTMLElement>('#primary-navigation');
+	const closeMenu = () => {
+		if (!toggle || !nav) return;
+		toggle.setAttribute('aria-expanded', 'false');
+		toggle.setAttribute('aria-label', 'Open navigation');
+		nav.classList.remove('is-open');
+	};
+
+	toggle?.addEventListener('click', () => {
+		const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+		toggle.setAttribute('aria-expanded', String(!isOpen));
+		toggle.setAttribute('aria-label', isOpen ? 'Open navigation' : 'Close navigation');
+		nav?.classList.toggle('is-open', !isOpen);
+	});
+
+	nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+	document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeMenu(); });
+</script>
+
+<style>
+	.site-header { position: sticky; z-index: 20; top: 0; border-bottom: 1px solid rgba(226,232,240,.8); background: rgba(248,250,252,.92); backdrop-filter: blur(14px); }
+	.header-inner { display: flex; height: 76px; align-items: center; justify-content: space-between; }
+	.wordmark { font-size: 26px; font-weight: 800; letter-spacing: -.07em; }
+	.wordmark-dot { color: var(--accent); }
+	.navigation { display: flex; align-items: center; gap: 25px; }
+	.nav-link { color: #64748b; font-size: 13px; font-weight: 550; transition: color .2s; }
+	.nav-link:hover { color: var(--text); }
+	.nav-contact { display: inline-flex; align-items: center; gap: 12px; margin-left: 0; padding: 10px 14px; border: 1px solid var(--line); border-radius: 4px; font-size: 13px; font-weight: 650; transition: border-color .2s, background .2s; }
+	.nav-contact:hover { border-color: #cbd5e1; background: var(--surface); }
+	.nav-contact span { color: var(--accent); }
+	.menu-toggle { display: none; }
+	@media (max-width: 720px) {
+		.header-inner { height: 68px; }
+		.menu-toggle { display: flex; width: 42px; height: 42px; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--line); border-radius: 4px; background: transparent; }
+		.menu-toggle span { width: 17px; height: 1.5px; background: var(--text); transition: transform .2s; }
+		.menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(3.75px) rotate(45deg); }
+		.menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+		.navigation { position: absolute; top: 67px; right: 0; left: 0; display: none; align-items: stretch; gap: 0; padding: 8px 24px 20px; border-bottom: 1px solid var(--line); background: var(--page); }
+		.navigation.is-open { display: flex; flex-direction: column; }
+		.nav-link { padding: 14px 0; border-bottom: 1px solid var(--line); }
+		.theme-toggle { margin-top: 14px; }
+		.nav-contact { justify-content: center; margin: 14px 0 0; padding: 13px; }
+	}
+</style>

@@ -1,0 +1,35 @@
+<button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch to dark theme">
+	<svg class="theme-icon theme-icon-moon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.4 12.9A7 7 0 0 1 7.1 3.6a7.1 7.1 0 1 0 9.3 9.3Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+	<svg class="theme-icon theme-icon-sun" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.3" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.8v1.5m0 13.4v1.5M18.2 10h-1.5M3.3 10H1.8m14-5.8-1.1 1.1M5.3 14.7l-1.1 1.1m11.6 0-1.1-1.1M5.3 5.3 4.2 4.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+</button>
+
+<script>
+	const button = document.querySelector<HTMLButtonElement>('.theme-toggle');
+	const root = document.documentElement;
+	const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+
+	const syncThemeButton = () => {
+		const isDark = root.dataset.theme === 'dark';
+		button?.setAttribute('aria-pressed', String(isDark));
+		button?.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+		button?.setAttribute('title', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+		themeColor?.setAttribute('content', isDark ? '#111827' : '#f8fafc');
+	};
+
+	syncThemeButton();
+	button?.addEventListener('click', () => {
+		const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+		root.dataset.theme = nextTheme;
+		try { localStorage.setItem('badi-theme', nextTheme); } catch { /* Theme still works when storage is unavailable. */ }
+		syncThemeButton();
+	});
+</script>
+
+<style>
+	.theme-toggle { display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; border: 1px solid var(--line); border-radius: 4px; background: transparent; color: var(--text); cursor: pointer; transition: border-color .2s, background .2s, color .2s; }
+	.theme-toggle:hover { border-color: #94a3b8; background: var(--surface); }
+	.theme-icon { width: 17px; height: 17px; }
+	.theme-icon-sun { display: none; }
+	:global(html[data-theme="dark"]) .theme-icon-moon { display: none; }
+	:global(html[data-theme="dark"]) .theme-icon-sun { display: block; }
+</style>
