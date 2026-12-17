@@ -17,6 +17,9 @@ pnpm-debug.log*
 .env
 .env.production
 
+# local agent instructions
+AGENTS.md
+
 # macOS-specific files
 .DS_Store
 
